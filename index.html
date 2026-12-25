@@ -2,42 +2,81 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zaviantee — Hello</title>
+<title>Zaviantee | The Lobby</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#ffdb57;color:#171714;font:600 16px Arial,sans-serif;transition:background .25s}
-main{min-height:100svh;padding:5vw;display:flex;flex-direction:column;justify-content:space-between}
-header,footer{display:flex;align-items:center;justify-content:space-between}
-header{font-size:22px;letter-spacing:-1px}
-small,footer{font: bold 12px monospace;letter-spacing:1px}
-section{text-align:center;padding:48px 0}
-h1{font-size:clamp(44px,16vw,220px);letter-spacing:-.09em;margin:0 .09em 0 0;line-height:1}
-p{font-size:clamp(17px,2vw,26px);letter-spacing:-.04em;margin:24px 0 32px}
-button{background:#171714;color:white;border:0;border-radius:40px;padding:17px 26px;font:inherit;cursor:pointer}
-button:hover{transform:translateY(-3px)}
-svg{width:clamp(78px,10vw,125px);transform:rotate(12deg)}
+:root{--pop:#ffdb57;--ink:#181816}
+body{margin:auto;width:min(1100px,92%);background:#faf8f1;color:var(--ink);font:600 16px Arial,sans-serif}
+header,section,article,aside{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;font:bold 24px Arial;letter-spacing:-1px}
+button,a,input{color:inherit;font:inherit;border:2px solid;border-radius:40px;padding:12px 19px;background:transparent;text-decoration:none}
+button,a{cursor:pointer;display:inline-block;font-size:15px}
+button:hover,article:hover{background:var(--pop)}
+section{position:relative;overflow:hidden;background:var(--pop);border:3px solid;border-radius:26px;padding:5%;box-shadow:5px 6px var(--ink)}
+h1{font:1000 clamp(42px,9vw,110px)/.95 Arial;letter-spacing:-.085em;margin:20px 0}
+small{font:bold 13px monospace;letter-spacing:1px}
+p{font-size:clamp(16px,2vw,21px);margin:0 0 26px}
+section a{background:var(--ink);color:white;border-color:var(--ink);padding:16px 24px}
+a:hover{transform:translateY(-2px)}
+svg{width:28%;transform:rotate(13deg)}
+aside{margin:48px 0 18px;flex-wrap:wrap}
+h2{margin:0;font-size:32px;letter-spacing:-1.7px}
+input{width:min(100%,280px);font-size:16px}
+article{border-top:2px solid;padding:20px 8px}
+strong{font-size:21px;margin-right:auto}
+b{display:grid;place-items:center;background:var(--ink);color:var(--pop);width:48px;height:48px;border-radius:50%;font:bold italic 26px Arial}
+article small{display:block;font-size:11px;margin-top:4px}
+@media(max-width:700px){svg{position:absolute;right:4%;top:5%;width:16%}section{padding:9% 5%}h1{margin-top:35px;font-size:13vw}article{padding-inline:0;gap:8px}article a{padding:10px}strong{font-size:18px}}
 </style>
+<header>zaviantee.com<button type="button">Color ↻</button></header>
 <main>
-<header>zaviantee.com <small>TEST PAGE</small></header>
 <section>
-<svg viewBox="0 0 100 100" aria-hidden="true" fill="#171714">
-<circle cx="50" cy="50" r="46" fill="none" stroke="#171714" stroke-width="5"/>
-<ellipse cx="36" cy="37" rx="5" ry="10"/><ellipse cx="64" cy="37" rx="5" ry="10"/>
-<path d="M24 58 Q50 95 76 58" fill="none" stroke="#171714" stroke-width="5" stroke-linecap="round"/>
+<div><small>ZAVIANTEE / COMMUNITY</small>
+<h1>The Lobby</h1>
+<p>Custom games, good laughs, and the crew behind chat.</p>
+<a href="https://www.twitch.tv/zaviantee">Watch on Twitch ↗</a></div>
+<svg viewBox="0 0 220 210" aria-hidden="true" fill="#181816">
+<circle cx="114" cy="111" r="93"/>
+<circle cx="106" cy="101" r="93" fill="#faf8f1" stroke="#181816" stroke-width="7"/>
+<path d="M20 67H192L178 108Q151 134 120 106L106 82L92 106Q61 135 34 108Z"/>
+<path d="M45 86L55 76M61 86L71 76M130 86L140 76M146 86L156 76" stroke="white" stroke-width="6"/>
+<path d="M58 132Q106 191 154 132" fill="none" stroke="#181816" stroke-width="8" stroke-linecap="round"/>
 </svg>
-<h1>Hello!</h1>
-<p>Welcome to my little corner of the internet.</p>
-<button type="button">Change color ↻</button>
 </section>
-<footer> ZAVIANTEE <output>01 / 04</output></footer>
+<aside><h2>The crew</h2><input type="search" placeholder="Find a member" aria-label="Find a member"></aside>
+<div id="crew" aria-live="polite"></div>
 </main>
 <script>
-const colors = ['#ffdb57','#b5a4ff','#91ebbc','#ff9984'];
-let index = 0;
-document.querySelector('button').onclick = () => {
-  index = (index + 1) % colors.length;
-  document.body.style.backgroundColor = colors[index];
-  document.querySelector('output').textContent = '0' + (index + 1) + ' / 04';
+// Add one entry per member using their public Twitch username and role.
+const members = [
+  {name:"Zaviantee", role:"Host"},
+];
+const search=document.querySelector("input"), crew=document.querySelector("#crew");
+function render(){
+  crew.replaceChildren();
+  for(const {name,role} of members){
+    if(!name.toLowerCase().includes(search.value.trim().toLowerCase())) continue;
+    const row=document.createElement("article");
+    row.innerHTML="<b aria-hidden='true'></b><strong></strong><a>Twitch ↗</a>";
+    const [badge,label,link]=row.children;
+    badge.textContent=name[0].toUpperCase();
+    label.textContent=name;
+    const sub=document.createElement("small");
+    sub.textContent=role.toUpperCase();
+    label.append(sub);
+    link.href="https://www.twitch.tv/"+encodeURIComponent(name.toLowerCase());
+    link.setAttribute("aria-label",name+" on Twitch");
+    crew.append(row);
+  }
+  if(!crew.childElementCount) crew.textContent="No matches. Try another name.";
+}
+search.oninput=render;
+render();
+const colors=["#ffdb57","#b5a4ff","#91ebbc","#ff9984"];
+let i=0;
+document.querySelector("button").onclick=()=>{
+  i=(i+1)%colors.length;
+  document.documentElement.style.setProperty("--pop",colors[i]);
 };
 </script>
 </html>
