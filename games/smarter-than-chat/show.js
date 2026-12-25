@@ -1,4 +1,42 @@
 (() => {
+  // art.mjs
+  var ink = "#191935";
+  var striped = 'stroke="' + ink + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+  function player(team, mood = "idle") {
+    const pencil = team === 0;
+    const body = pencil ? `<g transform="rotate(9 130 154)">
+<path fill="#ffbc41" d="M66 218V87L119 7l55 80v131Z"/>
+<path fill="#ffdcb0" d="M66 87l53-80 55 80q-12-16-27 0-23-17-48 0-18-16-33 0"/>
+<path fill="#201d32" d="M100 36l19-29 19 29q-18-8-38 0"/>
+<path fill="#f5892c" stroke="none" d="M147 90l15-6 9 6v125h-24Z"/>
+<path fill="#ffdf59" stroke="none" d="M71 90q8-14 24 0v124H71"/>
+<path fill="#a4bbce" d="M64 191h113v30H64Z"/><path d="M67 201h107m-107 10h107" fill="none" stroke-width="2"/>
+<path fill="#ff7769" d="M67 221h107v14q0 12-12 12H79q-12 0-12-12Z"/>
+</g>` : `<g transform="rotate(-9 130 154)">
+<path fill="#8961fd" d="M43 122q0-34 32-34h111q34 0 34 34v66q0 30-33 30h-27l-4 25-35-25H75q-32 0-32-32Z"/>
+<path fill="#c2a5ff" d="M32 109q0-34 32-34h112q32 0 32 34v65q0 32-33 32h-31l-1 24-35-24H64q-32 0-32-32Z"/>
+<path d="M46 117v-9q0-18 18-18h60" fill="none" stroke="#f2e5ff" stroke-width="7"/>
+<path d="M93 72q-13-27-42-18 18-25 44-12-8-27 22-31-6 21 11 26 29-22 51 4-30 1-35 32" fill="#8961fd"/>
+</g>`;
+    const eyes = mood === "lose" ? '<path d="M85 119l22 22m-22 0 22-22m26 0 22 22m-22 0 22-22"/>' : mood === "win" ? '<path d="M83 139q12-30 26 0m20 0q12-30 26 0"/>' : '<g fill="#fffdf5"><ellipse cx="101" cy="130" rx="17" ry="24"/><ellipse cx="139" cy="130" rx="17" ry="24"/><g fill="' + ink + '" stroke="none"><ellipse cx="107" cy="135" rx="8" ry="13"/><ellipse cx="145" cy="135" rx="8" ry="13"/></g><path d="M79 105l35 12m13 0 34-14" stroke-width="8"/></g>';
+    return `<svg class="mascot t${team} ${mood}" viewBox="0 0 270 315" aria-hidden="true" overflow="visible">
+<g ${striped} fill="none" transform="${pencil ? "" : "translate(270 0) scale(-1 1)"}">
+<ellipse cx="127" cy="297" rx="97" ry="10" fill="#1c173a" opacity=".13" stroke="none"/>
+<path d="M105 202q4 43-37 79m77-78 37 77" stroke-width="14"/>
+<g fill="${pencil ? "#e94b32" : "#7852dc"}"><path d="M33 288q0-29 40-24l14 21-1 12H27Z"/><path d="M157 288l15-24q38-4 47 23l2 10h-66Z"/><path d="M28 287h58v11H25Zm128 0h65v11h-67Z" fill="#fff"/></g>
+<g class="bob">
+<path d="M87 169Q5 160 37 217m134-45q52 31 64-18" stroke-width="12"/>
+<path fill="#fffef9" d="M19 207q13-9 31-6l9 10q16 15 0 22-1 15-17 10-19 3-23-14l6-10Z"/>
+${body}
+<g class="eyes" transform="translate(${pencil ? "3" : "-8"} 0)">${eyes}</g>
+<g transform="translate(${pencil ? "3" : "-8"} 0)">
+<path d="${mood === "lose" ? "M99 175q21-33 43 0Z" : mood === "win" ? "M94 154h51q-20 53-51 0Z" : "M98 161q25 4 46-9-7 36-46 9Z"}" fill="${mood === "win" ? "#ed5d53" : "#fff"}" stroke-width="4"/>
+<path stroke="#ea6356" d="M80 150l-4 5m11-4-4 6m70-6-3 6m11-7-4 6" stroke-width="3"/></g>
+<g class="fist" fill="#fffefa"><path d="M208 158q-15-4-7-16l9-9q-5-13 9-15 2-14 17-11 6-9 16 1 22 14 10 38l-13 17-3 8-39-6Z"/><path d="M210 133q23-5 26 9t-16 6m0-30 6 15m10-26 5 22m10-16 3 14" fill="none" stroke-width="3.5"/></g>
+</g></g></svg>`;
+  }
+  var icons = ["M6 13h14M13 6v14m14-7h14M7 29l12 12M7 41l12-12m14 0v.1m0 12v.1m-7-6h14", "M16 4h16m-13 0v14L6 38q-1 5 5 5h26q6 0 5-5L29 18V4M14 28q5-3 10 0t10 0M22 35h.1", "M44 24A20 20 0 1 1 4 24a20 20 0 1 1 40 0M4 24h40M24 4q-17 20 0 40 17-20 0-40M8 12h32M8 36h32", "M24 12Q13 6 3 8v31q12-2 21 4 12-6 21-4V8q-12-2-21 4v31M9 18l9 2M9 26l9 2M30 20l9-2M30 28l9-2", "M3 16 24 4l21 12ZM5 42h38M8 36h32M12 22v13m12-13v13m12-13v13"].map((d) => '<svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="' + d + '"/></svg>');
+
   // engine.mjs
   var subjects = ["Math", "Science", "Geography", "English", "History"];
   var pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -153,12 +191,11 @@
     if (!dlg.open) dlg.showModal();
   }
   var audio;
-  var track = null;
   var muted = read("mute", false);
-  var vol = read("music", 0.25);
+  var vol = read("music", 0.44);
   var fx = read("effects", 0.42);
   var started = false;
-  var tracks = { 16: "16.mp3", 20: "20.mp3", 24: "24.mp3" };
+  var groove = "groove.mp3";
   function sound(hz = 550, d = 0.1, type = "sine") {
     if (muted || !audio || !fx) return;
     let o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
@@ -170,17 +207,30 @@
     o.start();
     o.stop(t + d);
   }
+  var mix;
+  var decode;
+  var source;
   function music() {
-    let key = !s || s.stage === "report" ? 24 : s.round >= s.n ? 16 : 20;
-    if (track?.key !== key) {
-      track?.pause();
-      track = new Audio(tracks[key]);
-      track.loop = true;
-      track.key = key;
+    if (!audio || !started) return;
+    if (!mix) {
+      mix = audio.createGain();
+      mix.gain.value = 0;
+      mix.connect(audio.destination);
     }
-    track.volume = muted ? 0 : vol;
-    if (started && track.paused) track.play().catch(() => {
-    });
+    mix.gain.setTargetAtTime(muted ? 0 : vol * (s?.stage === "question" ? 0.64 : 1), audio.currentTime, 0.18);
+    if (!decode) {
+      decode = fetch(groove).then((r) => r.arrayBuffer()).then((b) => audio.decodeAudioData(b)).then((buffer) => {
+        source = audio.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopEnd = Math.min(80, buffer.duration);
+        source.connect(mix);
+        source.start();
+      }).catch(() => {
+        decode = null;
+        message("Music could not load.");
+      });
+    }
   }
   function unlock() {
     started = true;
@@ -205,14 +255,14 @@
       setTimeout(() => d.remove(), 4200);
     }
   }
-  var ruler = '<svg class="doodle" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 94L129 17 85 131 63 88 18 94 129 17 62 89 54 124 75 108M50 137Q24 170 7 142T32 136" stroke-dasharray="150 0"/><path d="M23 36v24m-12-12h24m83 76v26m-13-13h26"/></svg>';
-  var star = '<svg class="doodle right" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M83 21L99 65 146 70 110 99 121 144 81 119 38 144 49 98 14 68 63 63Z M68 81v5m23-5v5m-25 10q14 17 28 0M20 16v24M8 28h24m100 2 11-12m-5 22h14"/></svg>';
+  var ruler = player(0);
+  var star = player(1);
   function stats() {
     let wins = history.filter((h) => h.score[0] > h.score[1]).length;
     return "Zav " + wins + " &nbsp; \u2022 &nbsp; " + (local ? "Practice record" : "All-time wins") + " &nbsp; \u2022 &nbsp; Chat " + (history.length - wins);
   }
   function home() {
-    return '<div class="intro">' + ruler + star + '<h1><small>ARE YOU</small><strong>SMARTER</strong><em>THAN CHAT?</em></h1></div><p class="sub">' + stats() + '</p><div class="row">' + (role === "viewer" ? ready ? "<span>Class is out</span>" : "<span>Live games coming soon</span>" : btn("setup", local ? "Play rehearsal  \u2192" : "Start class  \u2192")) + btn("history", "Report cards", "link") + '</div><p class="sub">' + (local ? "Simulated chat \xB7 Scores stay on this device" : role === "viewer" ? "Watch here when the next game starts." : "Ready to host") + "</p>" + (!local && ready && !token ? btn("login", "Host login", "link") : "");
+    return '<div class="intro"><div class="duo">' + ruler + star + '</div><h1><small>ARE YOU</small><strong>SMARTER</strong><em>THAN CHAT?</em></h1></div><div class="row actions">' + (role === "viewer" ? ready ? "<span>Class is out</span>" : "<span>Live games coming soon</span>" : btn("setup", local ? "Play now  \u2192" : "Start class  \u2192")) + btn("history", "Report cards", "link") + '</div><p class="sub">' + (local ? "Practice against simulated chat" : role === "viewer" ? "Watch here when the next game starts." : "Ready to host") + "</p>" + (!local && ready && !token ? btn("login", "Host login", "link") : "");
   }
   function grade(w) {
     return w >= 90 ? "A" : w >= 80 ? "B" : w >= 70 ? "C" : w >= 60 ? "D" : "F";
@@ -251,27 +301,38 @@
     }).join("") + "<hr>" + history.map((h, i) => btn("past", new Date(h.ended).toLocaleDateString() + " \xB7 " + h.score.join(" \u2013 "), "link", i)).join("") : "<p>Finish a game to earn a report card.</p>"));
   }
   function render() {
-    $("mode").textContent = local ? "REHEARSAL" : s && s.stage !== "report" ? "\u25CF LIVE \xB7 " + role.toUpperCase() : "CLASSROOM";
+    $("mode").textContent = local ? "PRACTICE" : s && s.stage !== "report" ? "\u25CF LIVE \xB7 " + role.toUpperCase() : "CLASSROOM";
     document.body.className = s && s.stage !== "report" ? s.round > s.n ? "death" : s.round === s.n ? "final" : "" : "";
+    document.body.dataset.phase = s?.stage || "home";
     let html = "", host = role !== "viewer", zav = role === "zav";
     if (!s) html = home();
     else if (s.stage === "report") html = cards(s) + '<div class="row">' + (host ? btn("setup", "Rematch") : "") + btn("history", "Rivalry history", "link") + btn("home", "Done", "link") + "</div>";
     else {
       let phase = s.stage, reveal = phase === "reveal", poll = phase === "poll", choice = phase === "select", voting = phase === "vote";
       let round = s.round === s.n ? "Final exam" : s.round > s.n ? "Sudden death" : "Round " + (s.round + 1) + " / " + s.n;
-      html = '<div class="scores"><span>Zaviantee <b>' + s.score[0] + "</b></span><span>" + round + "</span><span>Chat <b>" + s.score[1] + "</b></span></div>";
+      const streak = (j) => {
+        let count = 0;
+        for (let r of [...s.results].reverse()) {
+          if (!r.win[j]) break;
+          count++;
+        }
+        return count > 1 ? '<mark class="streak">' + count + " in a row!</mark>" : "";
+      };
+      const face = (j) => player(j, reveal ? s.win[j] ? "win" : "lose" : "idle");
+      html = '<div class="scores"><span>' + face(0) + "<i>Zav</i> <b>" + s.score[0] + "</b>" + streak(0) + "</span><span>" + round + "</span><span>" + streak(1) + "<b>" + s.score[1] + "</b><i>Chat</i>" + face(1) + "</span></div>";
       if (choice || poll) {
-        html += '<div class="label">Grade ' + s.grade + " \xB7 " + s.grade * 100 + " points</div><h2>" + (choice ? "Zav picks a subject" : s.runoff ? "Subject runoff" : "Chat picks a subject") + '</h2><div class="row">' + subjects.map((x, i) => '<button class="pick" ' + (choice && zav && s.options.includes(i) ? "" : "disabled") + ' data-a="choose" data-i="' + i + '">' + x + "<b>" + (s.options.includes(i) ? poll ? "!" + x.toLowerCase() : s.grade * 100 : "\u2014") + "</b></button>").join("") + '</div><p class="sub">' + (choice ? zav ? "Choose a note to open the question." : "Waiting for Zaviantee\u2026" : local ? "Simulated class vote" : "Type a subject command in Twitch chat.") + "</p>";
+        html += '<div class="label">Grade ' + s.grade + " \xB7 " + s.grade * 100 + " points</div><h2>" + (choice ? "Zav picks a subject" : s.runoff ? "Subject runoff" : "Chat picks a subject") + '</h2><div class="row">' + subjects.map((x, i) => '<button class="pick" ' + (choice && zav && s.options.includes(i) ? "" : "disabled") + ' data-a="choose" data-i="' + i + '">' + icons[i] + x + "<b>" + (s.options.includes(i) ? poll ? "!" + x.toLowerCase() : s.grade * 100 + " pts" : "\u2014") + "</b></button>").join("") + '</div><p class="sub">' + (choice ? zav ? "Pick a subject. Chat gets the next pick." : "Waiting for Zaviantee\u2026" : local ? "Chat is deciding\u2026" : "Type a subject command in Twitch chat.") + "</p>";
       } else {
         let [category, question] = s.q.includes(" \u2022 ") ? s.q.split(" \u2022 ") : ["", s.q];
         html += '<div class="label">' + subjects[s.subject] + " \xB7 Grade " + s.grade + " \xB7 " + s.value + ' pts</div><h2 class="q">' + esc(question) + "</h2>" + (category ? '<p class="sub">' + esc(category) + "</p>" : "") + '<div class="grid">' + s.choices.map((c, i) => {
+          let meter = reveal && s.count ? '<i class="meter" style="width:' + 100 * s.tally[i] / s.count + '%"></i>' : "";
           let label = reveal ? [s.z === i ? "Zav" : "", s.chat === i ? "Chat" : "", s.count ? Math.round(100 * s.tally[i] / s.count) + "%" : ""].filter(Boolean).join(" \xB7 ") : "";
-          return '<button class="answer ' + (reveal ? s.correct === i ? "good" : [s.z, s.chat].includes(i) ? "wrong" : "" : "") + '" ' + (phase === "question" && zav ? 'data-a="answer" data-i="' + i + '"' : 'aria-disabled="true" tabindex="-1"') + ' style="opacity:' + (voting && !s.options.includes(i) ? 0.35 : 1) + '"><b>' + letters[i] + "</b>" + esc(c) + (label ? "<small>" + label + "</small>" : "") + "</button>";
+          return '<button class="answer ' + (reveal ? s.correct === i ? "good" : [s.z, s.chat].includes(i) ? "wrong" : "" : "") + '" ' + (phase === "question" && zav ? 'data-a="answer" data-i="' + i + '"' : 'aria-disabled="true" tabindex="-1"') + ' style="opacity:' + (voting && !s.options.includes(i) ? 0.35 : 1) + '"><b>' + letters[i] + "</b>" + meter + esc(c) + (label ? "<small>" + label + "</small>" : "") + "</button>";
         }).join("") + "</div>";
-        if (reveal) html += '<p class="sub">' + esc(s.why) + "</p><p>" + ["Zav", "Chat"].map((n, i) => n + " +" + (s.win[i] ? s.value : 0)).join(" &nbsp; \u2022 &nbsp; ") + "</p>" + (host ? btn("next", "Continue \u2192") : "");
-        else html += '<p class="sub">' + (voting ? s.runoff ? "Tie! Vote again on the highlighted answers." : "Zav locked in \xB7 " + (local ? "Simulating chat\u2026" : "Type A, B, C or D in Twitch chat") : zav ? "Secret lock-in \xB7 Press 1, 2, 3 or 4" : "Waiting for Zav to lock in\u2026") + "</p>";
+        if (reveal) html += '<div class="stamp">' + (s.win[0] ? s.win[1] ? "Both nailed it!" : "Zav steals it!" : s.win[1] ? "Chat got you!" : "Both missed!") + '</div><p class="sub">' + esc(s.why) + "</p><p>" + ["Zav", "Chat"].map((n, i) => n + " +" + (s.win[i] ? s.value : 0)).join(" &nbsp; \u2022 &nbsp; ") + "</p>" + (host ? btn("next", "Continue \u2192") : "");
+        else html += '<p class="sub">' + (voting ? s.runoff ? "Tie! Vote again on the highlighted answers." : "Zav locked in \xB7 " + (local ? "Chat is voting\u2026" : "Type A, B, C or D in Twitch chat") : zav ? "Secret lock-in \xB7 Press 1, 2, 3 or 4" : "Waiting for Zav to lock in\u2026") + "</p>";
       }
-      if (s.deadline) html += '<div id="timer" class="row"><span id="seconds"></span><progress id="bar" max="' + (s.deadline - s.opened) + '"></progress><span id="count"></span></div>' + (local ? btn("skip", "Finish simulated vote", "link") : "");
+      if (s.deadline) html += '<div id="timer" class="row"><span id="seconds"></span><progress id="bar" max="' + (s.deadline - s.opened) + '"></progress><span id="count"></span></div>' + (local ? btn("skip", "Skip vote \u2192", "link") : "");
       if (!local && role === "viewer") html += '<p><a class="link" href="https://www.twitch.tv/zaviantee" target="_blank" rel="noopener">Vote on Twitch \u2197</a></p>';
     }
     stage.innerHTML = '<div class="stageIn">' + html + "</div>";
@@ -285,19 +346,20 @@
     $("seconds").textContent = sec + "s";
     $("count").textContent = s.count + " votes";
     $("timer").classList.toggle("danger", sec <= 5);
-    if (sec !== lastTime && sec <= 10) sound(sec <= 5 ? 910 : 640, 0.055);
+    if (sec !== lastTime && sec <= 10 && !local) sound(sec <= 5 ? 910 : 640, 0.055);
     lastTime = sec;
   }
   function persist() {
-    save("active", s);
+    save("active2", s);
     save("history", history);
-    if (s) save("used", s.used);
+    if (s) save("used2", s.used);
   }
   function changed() {
     if (s?.stage === "report") {
       confetti();
       sound(940, 0.8);
     }
+    if (s?.stage === "reveal" && s.win[0] && !s.win[1]) confetti();
     if (s?.stage === "reveal") sound(s.win[0] ? 780 : 132, 0.55, s.win[0] ? "sine" : "triangle");
     render();
   }
@@ -305,7 +367,7 @@
     if (!s?.deadline) return;
     const target = force ? 48 : Math.floor(48 * (Date.now() - s.opened) / (s.deadline - s.opened));
     while (s.count < Math.min(48, target)) {
-      let i = s.stage === "vote" && s.options.includes(s.correct) && Math.random() < 0.45 ? s.correct : pick(s.options);
+      let i = Math.random() < 0.32 ? s.lean : pick(s.options);
       vote(s, "bot" + s.count, i, s.opened);
     }
   }
@@ -313,7 +375,7 @@
     if (busy) return;
     if (!local) return request(a, i);
     if (a === "start") {
-      s = init(i, read("used", {}));
+      s = init(i, read("used2", {}));
       doors();
     } else if (a === "home" || a === "end") s = null;
     else {
@@ -322,6 +384,11 @@
         a = "tick";
       }
       step(s, a, i, a === "tick" ? s.deadline : Date.now(), demo);
+      if (s.deadline) {
+        s.opened = Date.now();
+        s.deadline = s.opened + (s.stage === "poll" ? 1700 : 2600);
+        s.lean = s.stage === "vote" && Math.random() < 0.56 && s.options.includes(s.correct) ? s.correct : pick(s.options.filter((x) => x !== s.correct));
+      }
       if (s.stage === "report") history.unshift(report(s));
     }
     persist();
@@ -424,7 +491,7 @@
   });
   if (local) {
     if (location.protocol === "file:") $("back").hidden = true;
-    s = read("active", null);
+    s = read("active2", null);
     history = read("history", []);
     render();
   } else {
