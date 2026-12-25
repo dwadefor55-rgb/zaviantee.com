@@ -143,3 +143,33 @@ h1{font-size:15.4vw}h1 small{font-size:.4em}.actions{gap:10px;margin-top:10px}.a
 @media(prefers-reduced-motion:reduce){.win:not(.mascot){display:none}}
 
 @media(max-width:760px){.scores .mascot.win{display:none}}
+
+@media (pointer:coarse),(max-width:760px){
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tools button{min-width:40px;min-height:40px}
+button:not(:disabled):hover,.pick:enabled:hover{translate:none;transform:none;filter:none}
+.answer[data-a]:hover{background:#fffdf6}
+.answer[data-a]:active{background:#ffdc58}
+#room{padding:1.5svh 2vw;min-height:100svh}
+main{min-height:95svh;width:96vw}
+header{padding:10px 3% 0 7%;gap:5px}
+.tools{gap:4px}
+#stage{padding:12px 4% 20px 8%}
+#dlg{max-width:94vw;max-height:90svh;overflow:auto;padding:18px}
+#dlg button{min-height:44px}
+.brand i{display:none}
+#toast{width:max-content;max-width:90vw;pointer-events:none}
+}
+@media(max-width:360px){.brand{display:none}.tools button{min-width:38px;min-height:38px}}
+@media(max-width:760px){.scores .mascot,.scores .mascot.win{display:none}.grid{gap:10px;margin:12px auto}.answer{min-height:55px}.q{font-size:clamp(19px,5.6vw,24px)}.card{font-size:16px}.scores span{font-size:15px}.scores span:nth-child(2){font-size:11px}.intro{margin:0 auto 14px}.actions{margin-bottom:12px}}
+@media(max-height:530px) and (orientation:landscape){.intro{padding-top:0}.duo{inset:0;align-items:center}.duo .mascot{width:22%}h1{font-size:13vh}.grid{grid-template-columns:1fr 1fr}.scores .mascot{display:none}.pick{min-width:15%;width:17%}.pick svg{width:32px;margin-bottom:4px}.pick b{margin:0}.pick{min-height:0;padding:6px;font-size:17px}#stage{padding-block:6px}.row{margin:10px auto}.q{font-size:20px}h2{font-size:26px}}
+.compact #room{padding:0}.compact main{width:100vw;min-height:100svh;border:0;border-radius:0}.compact .rings{display:none}
+dialog[open]:not(:modal){position:fixed;inset:0;margin:auto;z-index:99}
+
+@media (pointer:coarse),(max-width:760px){
+ .dust{display:none}
+ main,.stageIn,.intro h1{animation:none!important}
+ .mascot{filter:none}
+ .door{display:none}
+ .win:not(.mascot):nth-of-type(3n+1),.win:not(.mascot):nth-of-type(3n+2){display:none}
+}

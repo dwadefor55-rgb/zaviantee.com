@@ -188,7 +188,10 @@ ${body}
   }
   function modal(html) {
     dlg.innerHTML = html + "<br>" + btn("close", "Close", "link");
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) {
+      if (dlg.showModal) dlg.showModal();
+      else dlg.setAttribute("open", "");
+    }
   }
   var audio;
   var muted = read("mute", false);
@@ -234,9 +237,15 @@ ${body}
   }
   function unlock() {
     started = true;
-    if (!audio && window.AudioContext) audio = new AudioContext();
-    audio?.resume();
-    music();
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!audio && C) audio = new C();
+      audio?.resume().catch(() => {
+      });
+      music();
+    } catch {
+      audio = null;
+    }
   }
   function doors() {
     for (let c of ["door", "door reverse"]) {
@@ -302,7 +311,7 @@ ${body}
   }
   function render() {
     $("mode").textContent = local ? "PRACTICE" : s && s.stage !== "report" ? "\u25CF LIVE \xB7 " + role.toUpperCase() : "CLASSROOM";
-    document.body.className = s && s.stage !== "report" ? s.round > s.n ? "death" : s.round === s.n ? "final" : "" : "";
+    document.body.className = (document.body.classList.contains("compact") ? "compact " : "") + (s && s.stage !== "report" ? s.round > s.n ? "death" : s.round === s.n ? "final" : "" : "");
     document.body.dataset.phase = s?.stage || "home";
     let html = "", host = role !== "viewer", zav = role === "zav";
     if (!s) html = home();
@@ -330,7 +339,7 @@ ${body}
           return '<button class="answer ' + (reveal ? s.correct === i ? "good" : [s.z, s.chat].includes(i) ? "wrong" : "" : "") + '" ' + (phase === "question" && zav ? 'data-a="answer" data-i="' + i + '"' : 'aria-disabled="true" tabindex="-1"') + ' style="opacity:' + (voting && !s.options.includes(i) ? 0.35 : 1) + '"><b>' + letters[i] + "</b>" + meter + esc(c) + (label ? "<small>" + label + "</small>" : "") + "</button>";
         }).join("") + "</div>";
         if (reveal) html += '<div class="stamp">' + (s.win[0] ? s.win[1] ? "Both nailed it!" : "Zav steals it!" : s.win[1] ? "Chat got you!" : "Both missed!") + '</div><p class="sub">' + esc(s.why) + "</p><p>" + ["Zav", "Chat"].map((n, i) => n + " +" + (s.win[i] ? s.value : 0)).join(" &nbsp; \u2022 &nbsp; ") + "</p>" + (host ? btn("next", "Continue \u2192") : "");
-        else html += '<p class="sub">' + (voting ? s.runoff ? "Tie! Vote again on the highlighted answers." : "Zav locked in \xB7 " + (local ? "Chat is voting\u2026" : "Type A, B, C or D in Twitch chat") : zav ? "Secret lock-in \xB7 Press 1, 2, 3 or 4" : "Waiting for Zav to lock in\u2026") + "</p>";
+        else html += '<p class="sub">' + (voting ? s.runoff ? "Tie! Vote again on the highlighted answers." : "Zav locked in \xB7 " + (local ? "Chat is voting\u2026" : "Type A, B, C or D in Twitch chat") : zav ? matchMedia("(pointer:coarse)").matches ? "Tap an answer to lock it in" : "Click an answer or press 1, 2, 3 or 4" : "Waiting for Zav to lock in\u2026") + "</p>";
       }
       if (s.deadline) html += '<div id="timer" class="row"><span id="seconds"></span><progress id="bar" max="' + (s.deadline - s.opened) + '"></progress><span id="count"></span></div>' + (local ? btn("skip", "Skip vote \u2192", "link") : "");
       if (!local && role === "viewer") html += '<p><a class="link" href="https://www.twitch.tv/zaviantee" target="_blank" rel="noopener">Vote on Twitch \u2197</a></p>';
@@ -338,6 +347,7 @@ ${body}
     stage.innerHTML = '<div class="stageIn">' + html + "</div>";
     music();
     updateTime();
+    if (matchMedia("(max-width:760px)").matches) window.scrollTo(0, 0);
   }
   function updateTime() {
     if (!s?.deadline || !$("bar")) return;
@@ -442,7 +452,8 @@ ${body}
     if (a === "past") return modal(cards(history[i]));
     if (a === "setup") return modal("<h2>Class length</h2><p>Choose your number of questions.</p>" + [5, 10, 15, 20, 25].map((n) => btn("start", n, "tag", n)).join("") + "<p>Plus a 1,000 point final exam.</p>");
     if (a === "audio") return modal('<h2>Sound</h2><label>Music<input type="range" id="vol" min="0" max="1" step=".01" value="' + vol + '"></label><label>Effects<input type="range" id="fx" min="0" max="1" step=".01" value="' + fx + '"></label>' + btn("mute", muted ? "Unmute" : "Mute"));
-    dlg.close();
+    if (dlg.close) dlg.close();
+    else dlg.removeAttribute("open");
     if (a === "close") return;
     if (a === "mute") {
       muted = !muted;
@@ -450,7 +461,12 @@ ${body}
       music();
       return message(muted ? "Muted" : "Sound on");
     }
-    if (a === "full") return document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (a === "full") {
+      if (document.fullscreenElement) return document.exitFullscreen();
+      if (document.fullscreenEnabled && document.documentElement.requestFullscreen) return document.documentElement.requestFullscreen();
+      document.body.classList.toggle("compact");
+      return;
+    }
     if (a === "logout") {
       sessionStorage.removeItem("ticket");
       location.reload();
@@ -490,7 +506,7 @@ ${body}
     else if (s?.stage === "question" && role === "zav" && /^[1234]$/.test(e.key)) act("answer", +e.key - 1);
   });
   if (local) {
-    if (location.protocol === "file:") $("back").hidden = true;
+    $("back").hidden = true;
     s = read("active2", null);
     history = read("history", []);
     render();
